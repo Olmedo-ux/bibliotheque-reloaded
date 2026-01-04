@@ -1,0 +1,326 @@
+/* =========================================
+   1. VARIABLES & RESET (Thème "Sanctuary")
+   ========================================= */
+:root {
+    /* Palette de couleurs */
+    --primary: #d4af37;        /* Or antique */
+    --primary-hover: #b59024;
+    --dark-bg: #0f172a;        /* Bleu nuit très sombre */
+    --glass-bg: rgba(15, 23, 42, 0.85); /* Fond verre sombre pour les cartes */
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-main: #f8fafc;      /* Blanc cassé */
+    --text-muted: #94a3b8;     /* Gris bleuté */
+    --success: #10b981;        /* Émeraude */
+    --error: #ef4444;          /* Rouge vif */
+    
+    /* Typographie */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Lato', sans-serif;
+    
+    /* Design System */
+    --radius: 12px;
+    --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    --transition: all 0.3s ease;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font-body);
+    
+    /* IMAGE DE FOND LOCALE */
+    /* Assurez-vous que le fichier 'fond.jpg' est bien dans le dossier 'images' */
+    background: url('images/fond.jpg') no-repeat center center fixed;
+    
+    background-size: cover;
+    color: var(--text-main);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Overlay (Filtre sombre) pour la lisibilité du texte sur l'image */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(5, 10, 20, 0.7); /* 70% d'opacité noire */
+    backdrop-filter: blur(3px);       /* Léger flou artistique */
+    z-index: -1;
+}
+
+h1, h2, h3 { font-family: var(--font-heading); color: var(--primary); margin-bottom: 1rem; }
+a { text-decoration: none; color: var(--text-main); transition: var(--transition); }
+ul { list-style: none; }
+
+/* =========================================
+   2. HEADER & NAVIGATION (Logo Gauche / Texte Centre)
+   ========================================= */
+header {
+    background: var(--glass-bg);
+    border-bottom: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow);
+}
+
+.header-content { 
+    position: relative;      /* Indispensable pour positionner le logo en absolu */
+    padding: 10px 40px;      /* Padding vertical réduit pour affiner le header */
+    display: flex;
+    align-items: center;     
+    justify-content: center; /* Le contenu (le texte) sera centré */
+    min-height: 100px;       /* Hauteur min pour que le logo rentre bien */
+    max-width: 1400px;       
+    margin: 0 auto;          
+}
+
+/* --- LE LOGO (Position Absolue à Gauche) --- */
+.logo-container {
+    position: absolute;      /* Sort du flux pour ne pas pousser le texte */
+    left: 40px;              /* Calé à gauche */
+    top: 50%;                /* Centré verticalement */
+    transform: translateY(-50%); 
+    z-index: 10;
+}
+
+.site-logo {
+    height: 130px;           /* Taille augmentée pour plus de visibilité */
+    width: auto;   
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3)); 
+    transition: transform 0.3s ease;
+}
+
+.logo-container:hover .site-logo {
+    transform: translateY(-50%) scale(1.05) rotate(-2deg); 
+}
+
+/* --- LE TEXTE (Au milieu) --- */
+.header-text {
+    text-align: center;      
+    z-index: 5;
+}
+
+.header-text h1 { 
+    margin: 0; 
+    font-size: 2rem;         
+    line-height: 1.1;
+    color: var(--primary); 
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.header-text p { 
+    margin: 4px 0 0 0; 
+    font-size: 0.95rem; 
+    color: var(--text-muted); 
+    font-style: italic; 
+    letter-spacing: 1px;
+}
+
+/* Navigation (Centrée) */
+.main-nav { padding: 5px 0; border-top: 1px solid rgba(255,255,255,0.05); }
+.main-nav ul { display: flex; justify-content: center; gap: 25px; flex-wrap: wrap; padding: 0 20px; }
+.main-nav a { 
+    font-weight: 500; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.5px; 
+    padding: 5px 0; position: relative;
+}
+.main-nav a::after {
+    content: ''; position: absolute; width: 0; height: 2px; bottom: 0; left: 0;
+    background-color: var(--primary); transition: var(--transition);
+}
+.main-nav a:hover { color: var(--primary); }
+.main-nav a:hover::after { width: 100%; }
+
+.user-status { color: var(--primary); font-weight: bold; border: 1px solid var(--primary); padding: 2px 10px; border-radius: 20px; font-size: 0.85rem; }
+
+/* =========================================
+   3. STRUCTURE & LAYOUT
+   ========================================= */
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* =========================================
+   4. COMPOSANTS (Glassmorphism Cards)
+   ========================================= */
+/* Style commun pour toutes les "boîtes" de contenu */
+.admin-form, .book-details-page, .wishlist-page, .results-page {
+    background: var(--glass-bg);
+    padding: 40px;
+    border-radius: var(--radius);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Formulaires */
+.admin-form { max-width: 500px; margin: 0 auto; }
+.admin-form label { display: block; margin-bottom: 8px; color: var(--primary); font-size: 0.9rem; }
+.admin-form input, .admin-form textarea {
+    width: 100%; padding: 12px; 
+    background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border);
+    color: white; border-radius: 6px; margin-bottom: 20px; font-family: inherit;
+}
+.admin-form input:focus, .admin-form textarea:focus {
+    outline: none; border-color: var(--primary); background: rgba(255,255,255,0.1);
+}
+
+/* Recherche (Hero Section) */
+.search { 
+    text-align: center; margin-bottom: 60px; padding: 40px 20px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.6));
+    border-radius: var(--radius);
+}
+.search form {
+    display: flex; max-width: 600px; margin: 20px auto 0;
+    background: white; border-radius: 50px; overflow: hidden; padding: 5px;
+}
+.search input[type="text"] {
+    flex: 1; border: none; padding: 15px 25px; font-size: 1rem; outline: none; color: #333;
+}
+.search button { border-radius: 50px; padding: 10px 30px; margin: 0; }
+
+/* Conteneur spécial page connexion/inscription */
+.login-register-page {
+    /* Styles spécifiques si nécessaire, souvent géré inline pour le centrage vertical */
+}
+
+/* =========================================
+   5. BOUTONS
+   ========================================= */
+button, .btn-primary, .btn-details, .btn-remove {
+    display: inline-block; padding: 12px 24px; border: none; border-radius: 6px;
+    cursor: pointer; font-size: 0.95rem; font-weight: 600; text-align: center; color: #0f172a;
+    transition: var(--transition); text-transform: uppercase; letter-spacing: 0.5px;
+}
+
+button[type="submit"], .btn-primary { 
+    background: var(--primary); color: #0f172a; 
+}
+.btn-primary:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4); }
+
+.btn-details { 
+    background: transparent; border: 1px solid var(--text-muted); color: var(--text-main); 
+    padding: 8px 20px; font-size: 0.85rem; 
+}
+.btn-details:hover { border-color: var(--primary); color: var(--primary); background: rgba(212, 175, 55, 0.1); }
+
+.btn-remove { background: rgba(239, 68, 68, 0.2); color: var(--error); padding: 6px 15px; font-size: 0.8rem; }
+.btn-remove:hover { background: var(--error); color: white; }
+
+/* =========================================
+   6. GRILLE DE LIVRES (Cards)
+   ========================================= */
+.results-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 30px;
+}
+.book-result {
+    background: rgba(255, 255, 255, 0.03); border: 1px solid var(--glass-border);
+    border-radius: var(--radius); overflow: hidden; transition: var(--transition);
+    display: flex; flex-direction: column;
+}
+.book-result:hover { transform: translateY(-10px); background: rgba(255, 255, 255, 0.08); border-color: var(--primary); }
+
+.result-cover-thumb {
+    width: 100%; height: 300px; object-fit: cover; border-bottom: 1px solid var(--glass-border);
+}
+.result-text { padding: 20px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.result-text h3 { font-size: 1.1rem; color: var(--text-main); margin-bottom: 5px; }
+.result-text p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 15px; }
+
+/* =========================================
+   7. PAGE DÉTAILS
+   ========================================= */
+.book-flex-container { display: flex; gap: 50px; align-items: flex-start; }
+.book-cover-container { flex: 0 0 350px; }
+.book-cover-img { width: 100%; border-radius: var(--radius); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+.book-info-text { flex: 1; }
+.book-info-text h2 { font-size: 3rem; margin-bottom: 0.5rem; line-height: 1.2; }
+.book-info-text p { color: var(--text-muted); margin-bottom: 10px; }
+.book-info-text strong { color: var(--primary); }
+.description { 
+    background: rgba(255,255,255,0.03); padding: 25px; 
+    border-left: 3px solid var(--primary); margin: 30px 0; border-radius: 0 8px 8px 0; 
+}
+
+/* =========================================
+   8. TABLEAUX (Admin & Historique)
+   ========================================= */
+.data-table, .admin-list { width: 100%; border-collapse: collapse; margin-top: 20px; }
+.data-table th { text-align: left; padding: 15px; color: var(--primary); border-bottom: 1px solid var(--glass-border); text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; }
+.data-table td, .admin-list-item { padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); color: var(--text-muted); }
+.data-table tr:hover { background: rgba(255,255,255,0.02); }
+.status-active { color: var(--success); font-weight: bold; }
+
+/* Liste Wishlist Style */
+.wishlist-ul { padding: 0; }
+.wishlist-item { 
+    display: flex; align-items: center; background: rgba(255,255,255,0.03); 
+    padding: 15px; margin-bottom: 15px; border-radius: 8px; border: 1px solid var(--glass-border); 
+}
+.wishlist-item .result-cover-thumb { width: 60px; height: 90px; margin-right: 20px; border: none; border-radius: 4px; }
+.wishlist-item .item-info { flex: 1; }
+.wishlist-item strong { color: var(--text-main); display: block; font-size: 1.1rem; }
+
+/* =========================================
+   9. MESSAGES & FOOTER
+   ========================================= */
+.message { padding: 15px; border-radius: 6px; margin-bottom: 20px; text-align: center; }
+.message.success { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid #10b981; }
+.message.error { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid #ef4444; }
+
+footer {
+    text-align: center; padding: 30px; font-size: 0.9rem; color: var(--text-muted);
+    border-top: 1px solid var(--glass-border); margin-top: auto; background: var(--glass-bg);
+}
+.footer-links a { margin: 0 10px; color: var(--primary); }
+
+/* =========================================
+   10. RESPONSIVE DESIGN
+   ========================================= */
+@media (max-width: 768px) {
+    /* Header Stack (Logo sur titre) - Reset de la position absolue */
+    .header-content {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-height: auto;
+        padding: 15px;
+    }
+
+    .logo-container {
+        position: static; /* Le logo redevient un élément normal empilé */
+        transform: none;
+        margin-bottom: 5px;
+    }
+    
+    .site-logo { height: 80px; /* Taille raisonnable sur mobile */ }
+    
+    .logo-container:hover .site-logo {
+        transform: scale(1.05);
+    }
+
+    /* Layout Général */
+    .book-flex-container { flex-direction: column; }
+    .book-cover-container { width: 100%; max-width: 300px; margin: 0 auto 30px; }
+    .header-content h1 { font-size: 1.4rem; }
+    
+    /* Recherche */
+    .search form { flex-direction: column; background: transparent; }
+    .search input[type="text"] { border-radius: 50px; margin-bottom: 10px; }
+    
+    /* Listes */
+    .wishlist-item { flex-direction: column; text-align: center; }
+    .wishlist-item .result-cover-thumb { margin: 0 0 15px 0; }
+    .admin-list-item { flex-direction: column; gap: 10px; text-align: center; }
+}
